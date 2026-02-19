@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yonex | Rackets - Astrox 88D Play</title>
+
+    <link rel="icon" type="image/x-icon" href="yonex.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Special+Gothic+Expanded+One&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="header">
+      <div class="container">
+        <div class="navbar">
+          <div class="logo">
+            <a href="Yonex.html">
+              <img
+                src="https://www.yonex.com/static/version1743522059/frontend/Yonex/base/en_US/images/Yonex_Logo.svg"
+                width="150px"
+              />
+            </a>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="Yonex.html">Home</a></li>
+              <li><a href="All Products.html">Products</a></li>
+              <li><a href="#about" id="about-link">About</a></li>
+            </ul>
+          </nav>
+
+          <a href="Cart.html">
+            <img src="cart.png" width="30px" height="30px" />
+          </a>
+        </div>
+
+        <div class="small-container single-product">
+          <div class="row">
+            <div class="col-2">
+              <img src="prod 88D.png" width="100%" id="product-image" />
+            </div>
+            <div class="col-2">
+              <h1 id="product-name">Astrox 88D Play</h1>
+              <h4 id="product-price">₱4,490</h4>
+              <br />
+              <label for="quantity">Quantity:</label>
+              <input type="number" id="quantity" value="1" min="1" />
+              <br /><br />
+              <button id="add-to-cart-btn" class="btn">Add To Cart</button>
+
+              <h3>Product Details</h3>
+              <p>
+                Astrox 88D Play provides the same technological advantages found
+                in higher-end models but at a more accessible price point. The
+                racket's focus on control and maneuverability ensures that you
+                can dominate the doubles court with confidence, delivering
+                precise shots and maintaining quick reactions throughout long
+                rallies.
+              </p>
+            </div>
+          </div>
+
+          <div id="lightbox" class="lightbox">
+            <span class="close">&times;</span>
+            <img class="lightbox-content" src="" alt="Product Image" />
+            <div class="lightbox-caption"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer" id="about">
+      <div class="container">
+        <div class="row">
+          <div class="footer-col-1">
+            <h3>Download Our App</h3>
+            <p>Download App for Android and IOS</p>
+          </div>
+          <div class="footer-col-2">
+            <img
+              src="https://www.yonex.com/static/version1743522059/frontend/Yonex/base/en_US/images/Yonex_Logo.svg"
+              class="grayscale"
+            />
+            <p>
+              Experience the power of precision with our cutting-edge
+              technology, designed to elevate your game and inspire greatness.
+            </p>
+          </div>
+          <div class="footer-col-3">
+            <h3>Useful Links</h3>
+            <ul>
+              <li>Coupons</li>
+              <li>Blog Post</li>
+              <li>Return Policy</li>
+            </ul>
+          </div>
+          <div class="footer-col-4">
+            <h3>Visit Us</h3>
+            <ul>
+              <li>
+                <a href="https://www.facebook.com/yonexbadminton/">Facebook</a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/yonex_badminton/?hl=en"
+                  >Instagram</a
+                >
+              </li>
+              <li><a href="https://x.com/yonex_com?lang=en">Twitter</a></li>
+              <li>
+                <a href="https://www.youtube.com/user/yonexcom">YouTube</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr />
+        <p class="copyright">Copyright 2025 - Raymund Turallo (BS-NS1A)</p>
+      </div>
+    </div>
+  </body>
+  <script>
+    // JavaScript for Add to Cart functionality
+    const addToCartBtn = document.getElementById("add-to-cart-btn");
+    const productName = document.getElementById("product-name").innerText;
+    const productPrice = document.getElementById("product-price").innerText;
+    const productImage = document.getElementById("product-image").src;
+    const quantityInput = document.getElementById("quantity");
+
+    // Initialize cart from localStorage or create an empty array
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Function to save cart to localStorage
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    // Add item to cart
+    addToCartBtn.addEventListener("click", () => {
+      const quantity = parseInt(quantityInput.value, 10);
+
+      // Validate input
+      if (!productName || !productPrice || quantity <= 0) {
+        alert("Please enter a valid quantity.");
+        return;
+      }
+
+      // Check if the item already exists in the cart
+      const existingItem = cart.find((item) => item.name === productName);
+      if (existingItem) {
+        existingItem.quantity += quantity; // Update quantity
+      } else {
+        cart.push({
+          name: productName,
+          price: productPrice,
+          img: productImage,
+          quantity: quantity,
+        }); // Add new item
+      }
+
+      // Save the updated cart to localStorage
+      saveCart();
+
+      // Reset the input fields
+      quantityInput.value = 1;
+
+      alert(`${productName} added to cart!`);
+    });
+  </script>
+</html>
